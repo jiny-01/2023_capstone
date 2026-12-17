@@ -1,6 +1,6 @@
 import glob
 from regions import REGIONS
-from ndvi_timeseries_extractor import build_timeseries
+from ndvi_module import build_timeseries
 
 files = sorted(glob.glob("data/*.npy"))
 

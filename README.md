@@ -120,6 +120,46 @@ flowchart LR
 
 <br>
 
+## 🚀 빠른 시작
+
+`pipeline/` 폴더는 원본 코드(폴더 `01`~`05`)를 경로 하드코딩 없이 순서대로 실행되도록 다시 정리한 실행판이다. 경로와 격자는 `pipeline/config.py` 한 곳에서 관리하고, 작업 폴더는 환경변수 `CAPSTONE_DATA`로 바꿀 수 있다.
+
+### 1. 원자료 없이 전체 흐름 시험하기 (약 1GB, 몇 분)
+
+```bash
+pip install -r requirements.txt
+python tests/smoke_test.py
+```
+
+- 실제 자료와 같은 형식의 합성 자료를 만들어 재투영 → 기준온도 → HWD·HWI → 여름철 평균 → 통합 CSV → 상관분석·그림까지 실행한다.
+- 합성 자료는 시험용이며 과학적 결과가 아니다.
+
+### 2. 실제 자료로 실행하기
+
+| 단계 | 모듈 | 내용 | 상태 |
+| --- | --- | --- | --- |
+| 0 | `s00_download` | ERA5(CDS)·MODIS(Earthdata) 내려받기. 계정 필요 | ⚠️ 미검증 |
+| 1 | `s01_make_reproj_index` | ECMWF→MODIS 재투영 인덱스 생성 | ✅ 저장소 파일과 100% 일치 |
+| 2 | `s03_era5_to_bin` | NetCDF → 유럽 영역 일별 바이너리 | ✅ 합성 NetCDF로 시험 |
+| 3 | `s04_reproject` | 최근접 재투영 | ✅ |
+| 4 | `s05_modis_qc` | MODIS HDF 품질 필터링 | 🔶 품질 판정은 시험, HDF 읽기는 미검증 |
+| 5 | `s02_country_threshold` | 국가별 90% 기준온도 | 🔶 논문 방법으로 복원 |
+| 6 | `s06_hwd_hwi` | 폭염일(HWD)·폭염 강도(HWI) | ✅ |
+| 7 | `s07_summer_mean` | 연도별 여름철 평균 | ✅ |
+| 8 | `s08_build_dataset` | 화소 단위 통합 CSV | ✅ |
+| 9 | `s09_analysis` | 국가별 상관분석·그림 | ✅ |
+
+```bash
+export CAPSTONE_DATA=/path/to/work          # 기본값: <저장소>/work
+python -m pipeline.s00_download era5 --years 2003 2003   # 계정 필요, 범위를 줄여서 사용
+python -m pipeline.run_all                               # s03 ~ s09 순서대로 실행
+```
+
+> [!NOTE]
+> - `s01`, `s02`는 원본 생성 코드가 전달되지 않아 논문 방법으로 **복원**한 코드이다. `s01`은 저장소의 원본 인덱스와 일치하는 것을 확인했고, `s02`(기준온도)는 원본 파일과 대조하지 못했다.
+> - 실제 원자료(MODIS·ERA5 2003~2021)로 전 구간을 실행해 보지는 않았다. 위 표의 ✅는 합성 자료 기준이다.
+> - `s05`는 `pyhdf`가 필요하다. Windows에서는 설치가 까다로울 수 있다.
+
 ## 📁 폴더 구조
 
 ```
@@ -132,6 +172,9 @@ flowchart LR
 ├── 📂 03_Index_Modeling         폭염 · 가뭄 · 강수 지수 산출
 ├── 📂 04_Statistical_Analysis   상관 · 시계열 · 밀도 분석
 ├── 📂 05_Visualization          지도 · 그래프
+├── 📂 pipeline                  경로 설정 한 곳으로 정리한 실행판 (빠른 시작 참고)
+├── 📂 tests                     합성 자료 전체 흐름 시험
+├── 📂 data/geo                  위경도 격자 · 재투영 인덱스 · 국가 마스크
 ├── 📂 data/timeseries           국가별(헝가리·모스크바 등) 시계열 CSV
 ├── 📂 docs/images               README용 결과 그림
 └── 📄 make_df_all_mean_variables.py   통합 데이터셋 생성
@@ -153,7 +196,7 @@ flowchart LR
 ## ⚙️ 실행 시 참고
 
 > [!IMPORTANT]
-> 원본 데이터와 일부 보조 파일은 저장소에 없고, 스크립트에 작업 당시의 로컬 경로가 그대로 남아 있다. 실행 전에 경로 수정이 필요하다.
+> 원본 데이터는 저장소에 없다. 폴더 `01`~`05`의 원본 스크립트에는 작업 당시의 로컬 경로가 남아 있으므로, 실행에는 경로가 정리된 `pipeline/`을 사용한다(위 빠른 시작).
 
 - 📦 원본·중간 데이터는 포함하지 않았다. 육지/바다 마스크(`modis_land_sea_mask.bin`)와 `data/geo/`의 위경도 격자(`MODIS_lat/lon.bin`, `ECMWF_lat/lon.bin`), 재투영 인덱스(`ECMWF_to_MODIS_indx/indy.bin`), 유럽 국가 마스크(`Europe_pixel.bin`)와 국가 목록(`Europe_countries.txt`)만 포함되어 있다.
 - 📍 `D:/capstone/...`, `C:/temp/...` 등 로컬 경로를 환경에 맞게 수정해야 한다.

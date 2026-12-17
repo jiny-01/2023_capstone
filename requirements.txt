@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+xarray
+netCDF4
+pyhdf
+cdsapi
+earthaccess

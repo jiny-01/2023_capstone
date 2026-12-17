@@ -51,12 +51,12 @@ flowchart LR
 
 | 단계 | 폴더 | 하는 일 |
 | :---: | --- | --- |
-| 1️⃣ | `01_Preprocessing` | ECMWF/ERA5를 MODIS 격자에 맞게 재투영하고, 유럽 영역만 잘라 바이너리로 변환 |
-| 2️⃣ | `02_Quality_Control` | MODIS 품질 플래그(QA 비트)로 구름·그림자 등 불량 화소 제거 |
-| 3️⃣ | `03_Index_Modeling` | 폭염일수·폭염강도, 가뭄 코드, 강수, SPI, WBI, 여름철 NDVI/EVI 평균 계산 |
-| 4️⃣ | `04_Statistical_Analysis` | NDVI와 기후 변수 간 상관계수, 시계열, NDVI-가뭄-기온 밀도 분석 |
-| 5️⃣ | `05_Visualization` | 상관 지도, 히트맵, 시계열 그래프 |
-| 🧩 | `make_df_all_mean_variables.py` | 연도별 여름철 평균 8개 변수를 화소 단위로 합친 통합 분석용 CSV 생성 |
+| 1️⃣ | `pipeline` `s03`~`s04` | ERA5를 유럽 영역만 잘라 바이너리로 변환하고 MODIS 격자에 맞게 재투영 |
+| 2️⃣ | `pipeline` `s05` | MODIS 품질 플래그(QA 비트)로 구름·그림자 등 불량 화소 제거 |
+| 3️⃣ | `pipeline` `s02`, `s06`~`s07` | 국가별 기준온도, 폭염일수·폭염강도, 가뭄 코드·강수·NDVI/EVI·LST 여름철 평균 (SPI·WBI 원본은 `legacy/3_지수산출`) |
+| 4️⃣ | `pipeline` `s08`~`s09`, `analysis` | NDVI와 기후 변수 간 상관계수, 시계열, 밀도·산점도 분석 |
+| 5️⃣ | `pipeline` `s09`, `analysis` | 상관 지도, 히트맵, 시계열 그래프 |
+| 🧩 | `legacy/4_통계분석/make_df_all_mean_variables.py` | 연도별 여름철 평균 8개 변수를 화소 단위로 합친 통합 분석용 CSV 생성 |
 
 <br>
 
@@ -164,21 +164,21 @@ python -m pipeline.run_all                               # s03 ~ s09 순서대�
 
 ```
 📦 2023_capstone
-├── 📂 01_Preprocessing          재투영 · 영역 추출 · 바이너리 변환
-│   ├── 📂 modis                 MODIS HDF 추출 · NDVI 계산 · 육지/바다 마스크
-│   ├── 📂 binary_analysis       바이너리 자료 평균 계산
-│   └── 📂 data_preprocessing    지역별 시계열 추출 모듈
-├── 📂 02_Quality_Control        LST · NDVI/EVI 품질 검사
-├── 📂 03_Index_Modeling         폭염 · 가뭄 · 강수 지수 산출
-├── 📂 04_Statistical_Analysis   상관 · 시계열 · 밀도 분석
-├── 📂 05_Visualization          지도 · 그래프
-├── 📂 pipeline                  경로 설정 한 곳으로 정리한 실행판 (빠른 시작 참고)
-├── 📂 tests                     합성 자료 전체 흐름 시험
-├── 📂 data/geo                  위경도 격자 · 재투영 인덱스 · 국가 마스크
-├── 📂 data/timeseries           국가별(헝가리·모스크바 등) 시계열 CSV
-├── 📂 docs/images               README용 결과 그림
-└── 📄 make_df_all_mean_variables.py   통합 데이터셋 생성
+├── 📂 pipeline            실행 파이프라인 (원자료 → 지수 → 통합 CSV → 상관분석)
+├── 📂 analysis            지역 시계열 · 시계열 그림 · 밀도/산점도 · 파일 통계
+├── 📂 tests               합성 자료 전체 흐름 시험
+├── 📂 data
+│   ├── 📂 geo             위경도 격자 · 재투영 인덱스 · 국가 마스크 · 육지/바다 마스크
+│   └── 📂 timeseries      국가별(헝가리·모스크바 등) 시계열 CSV
+├── 📂 docs                결과 그림 · 코드-결과 매칭표
+└── 📂 legacy              원본 스크립트 (로컬 경로 포함, 기록용)
+    ├── 1_전처리 · 2_품질검사 · 3_지수산출 · 4_통계분석 · 5_시각화
+    ├── _변형본            완성본으로 합쳐진 복사·진행 중 코드
+    └── _탐색용            실습·탐색 코드
 ```
+
+> [!NOTE]
+> 같은 일을 하던 코드가 변수·지역만 바꿔 여러 벌 있었다. 모두 `pipeline/`과 `analysis/`의 완성본 하나로 합쳤고, 합쳐진 대응표와 원본에서 고친 문제는 [`legacy/README.md`](legacy/README.md)에 정리했다.
 
 <br>
 
@@ -207,6 +207,6 @@ python -m pipeline.run_all                               # s03 ~ s09 순서대�
 
 - 육지 마스크: `combined_mask.bin`, 국가별 90% 기준온도: `temp_percent_90_europe_reproj.bin`
 - 위 파일과 재투영 인덱스·유럽 국가 마스크를 만든 코드
-- `01_Preprocessing/data_preprocessing/main.py`는 `ndvi_timeseries_extractor`를 import하지만, 저장소에는 같은 기능의 `ndvi_module.py`만 있다.
+- `legacy/_변형본/main.py`는 `ndvi_timeseries_extractor`를 import하지만, 저장소에는 같은 기능의 `ndvi_module.py`만 있다.
 
 </details>

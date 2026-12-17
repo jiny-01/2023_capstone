@@ -19,10 +19,17 @@ def main():
     try:
         for cmd in (["-m", "pipeline.s01_make_reproj_index"],
                     ["-m", "pipeline.make_synthetic_data"],
-                    ["-c", "from pipeline import run_all; run_all.run(skip_raw=True, baseline=(2003, 2005))"]):
+                    ["-c", "from pipeline import run_all; run_all.run(skip_raw=True, baseline=(2003, 2005))"],
+                    ["-m", "pipeline.s06_hwd_hwi", "--fixed-celsius", "33"],
+                    ["-m", "analysis.region_timeseries", "--var", "ndvi", "--region", "Hungary"],
+                    ["-m", "analysis.region_timeseries", "--var", "temp", "--region", "Hungary"],
+                    ["-m", "analysis.region_timeseries", "--var", "drought", "--region", "Hungary"],
+                    ["-m", "analysis.timeseries_plot", "--region", "Hungary", "--freq", "month"],
+                    ["-m", "analysis.density_scatter", "--y", "LST"],
+                    ["-m", "analysis.density_scatter", "--y", "max_temp", "--country", "Romania"]):
             subprocess.run([sys.executable, *cmd], cwd=ROOT, env=env, check=True)
         out = Path(tmp)
-        need = ["csv/Europe_NDVI_corr.csv", "csv/Europe_summer_mean_all_area.csv", "fig/heatmap_variables.png"]
+        need = ["fig/Hungary_timeseries_month.png", "fig/Hungary_monthly_heatmap.png", "fig/density_LST.png", "fig/scatter_Romania_max_temp.png", "csv/Europe_NDVI_corr.csv", "csv/Europe_summer_mean_all_area.csv", "fig/heatmap_variables.png"]
         missing = [n for n in need if not (out / n).exists()]
         assert not missing, f"결과 없음: {missing}"
         import pandas as pd

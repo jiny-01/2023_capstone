@@ -10,39 +10,39 @@
 
 | 결과 | 코드 | 입력 | 근거 |
 | --- | --- | --- | --- |
-| 연도별 HWD·HWI 지도 | `03_Index_Modeling/HWD_HWI_calc_fig.py` | 일 최고기온 바이너리 | ✅ 그림 제목 `연도 HWD/HWI` |
+| 연도별 HWD·HWI 지도 | `legacy/3_지수산출/HWD_HWI_calc_fig.py` | 일 최고기온 바이너리 | ✅ 그림 제목 `연도 HWD/HWI` |
 | 기준온도별 지도 (`europe_30~34`) | 같은 코드에서 기준값(33)만 변경 | 동일 | 🔶 폴더명이 기준온도 |
-| 연도별 HWD·HWI 국가별 기준온도 (`HWD/연도_HWD_recalc.bin`, `HWI/연도_HWI_recalc.bin`) | `03_Index_Modeling/HWI_HWD_recalc.py` | 재투영 최고기온 + `temp_percent_90_europe_reproj.bin`(국가별 90% 기준온도) + 유럽 국가 마스크 | ✅ 입력·출력 파일명 일치, 7~8월 기준 |
-| 마스크 적용 HWD·HWI 지도 | `03_Index_Modeling/HWD_HWI_calc_fig_mask.py`, `HWD_HWI_calc_fig_mask_sy.py` | 일 최고기온 바이너리 | 🔶 33℃ 고정 코드에 마스크 추가한 변형 |
-| NDVI-변수 상관 지도 | `04_Statistical_Analysis/correlation_map_fig.py` | `Europe_NDVI_corr.csv` | ✅ 제목 `NDVI-변수 Correlation coefficient in Europe` |
-| NDVI↔변수 밀도 산점도 | `04_Statistical_Analysis/ndvi_drought_density.py` | `Europe_summer_mean_all_area.csv` | ✅ 구조 동일, 변수 교체는 🔶 |
-| 국가별 산점도 | `04_Statistical_Analysis/ndvi_drought_max_temp_scatter.py` | 국가별 CSV | 🔶 |
-| 국가별 정규화 시계열 비교 | `04_Statistical_Analysis/csv_to_time_CC.py`, `05_Visualization/all_ndvi_lst_maxtemp.py` | 국가별 `*_timeseries.csv` | ✅ 제목 `Time Series Comparison (국가)` |
-| 변수 간 상관 히트맵 | `05_Visualization/heatmap_summer_mean_all_vals.py` | `..._recalc_heat.csv` | ✅ 제목 `Heatmap between variables` |
-| 월별 변수 히트맵 | `05_Visualization/monthly_timeseries_heatmap.py` | 헝가리 월별 CSV | ✅ 저장명 `heatmap_all.png` |
-| 연도별 최고기온·LST·강수 여름철 평균 지도·바이너리 (`연도_temp_summer_mean.bin`, `연도_LST_summer_mean.bin`, `연도_precipitation_summer_mean.bin`) | `03_Index_Modeling/max_temp_mean.py`, `LST_mean.py`, `precipitation_mean.py` | 재투영 최고기온·LST·강수 바이너리 | ✅ 저장 파일명 일치 |
-| NDVI↔LST·최고기온 밀도 산점도 | `04_Statistical_Analysis/ndvi_lst_correlation_density.py`, `correlation_density_plot.py` | 통합 CSV | ✅ 파일명·구조 |
-| 연도별 NDVI·EVI 여름철 평균 지도 | `03_Index_Modeling/NDVI_summer_mean.py` | QC 통과 NDVI·EVI | ✅ |
-| 연도별 가뭄 코드 평균 지도 | `03_Index_Modeling/drought_code_mean.py` | Drought Code 바이너리 | ✅ |
-| NDVI 월별 시계열 | `04_Statistical_Analysis/NDVI_monthly_meanval_timeseries*.py` | 헝가리 월별 CSV | ✅ |
-| LST 시계열 | `05_Visualization/lst_time.py`, `lst_timeseries.py` | LST 바이너리 | ✅ |
+| 연도별 HWD·HWI 국가별 기준온도 (`HWD/연도_HWD_recalc.bin`, `HWI/연도_HWI_recalc.bin`) | `legacy/3_지수산출/HWI_HWD_recalc.py` | 재투영 최고기온 + `temp_percent_90_europe_reproj.bin`(국가별 90% 기준온도) + 유럽 국가 마스크 | ✅ 입력·출력 파일명 일치, 7~8월 기준 |
+| 마스크 적용 HWD·HWI 지도 | `legacy/_변형본/HWD_HWI_calc_fig_mask.py`, `HWD_HWI_calc_fig_mask_sy.py` | 일 최고기온 바이너리 | 🔶 33℃ 고정 코드에 마스크 추가한 변형 |
+| NDVI-변수 상관 지도 | `legacy/4_통계분석/correlation_map_fig.py` | `Europe_NDVI_corr.csv` | ✅ 제목 `NDVI-변수 Correlation coefficient in Europe` |
+| NDVI↔변수 밀도 산점도 | `legacy/_변형본/ndvi_drought_density.py` | `Europe_summer_mean_all_area.csv` | ✅ 구조 동일, 변수 교체는 🔶 |
+| 국가별 산점도 | `legacy/_변형본/ndvi_drought_max_temp_scatter.py` | 국가별 CSV | 🔶 |
+| 국가별 정규화 시계열 비교 | `legacy/_변형본/csv_to_time_CC.py`, `legacy/_변형본/all_ndvi_lst_maxtemp.py` | 국가별 `*_timeseries.csv` | ✅ 제목 `Time Series Comparison (국가)` |
+| 변수 간 상관 히트맵 | `legacy/5_시각화/heatmap_summer_mean_all_vals.py` | `..._recalc_heat.csv` | ✅ 제목 `Heatmap between variables` |
+| 월별 변수 히트맵 | `legacy/_변형본/monthly_timeseries_heatmap.py` | 헝가리 월별 CSV | ✅ 저장명 `heatmap_all.png` |
+| 연도별 최고기온·LST·강수 여름철 평균 지도·바이너리 (`연도_temp_summer_mean.bin`, `연도_LST_summer_mean.bin`, `연도_precipitation_summer_mean.bin`) | `legacy/_변형본/max_temp_mean.py`, `LST_mean.py`, `precipitation_mean.py` | 재투영 최고기온·LST·강수 바이너리 | ✅ 저장 파일명 일치 |
+| NDVI↔LST·최고기온 밀도 산점도 | `legacy/_변형본/ndvi_lst_correlation_density.py`, `correlation_density_plot.py` | 통합 CSV | ✅ 파일명·구조 |
+| 연도별 NDVI·EVI 여름철 평균 지도 | `legacy/3_지수산출/NDVI_summer_mean.py` | QC 통과 NDVI·EVI | ✅ |
+| 연도별 가뭄 코드 평균 지도 | `legacy/_변형본/drought_code_mean.py` | Drought Code 바이너리 | ✅ |
+| NDVI 월별 시계열 | `legacy/_변형본/NDVI_monthly_meanval_timeseries*.py` (현재는 `analysis/timeseries_plot.py`) | 헝가리 월별 CSV | ✅ |
+| LST 시계열 | `legacy/_변형본/lst_time.py`, `lst_timeseries.py` | LST 바이너리 | ✅ |
 
 ## 2. CSV
 
 | CSV | 코드 | 내용 | 근거 |
 | --- | --- | --- | --- |
-| `Hungary_*_timeseries.csv`, `Moscow_*_timeseries.csv` | `01_Preprocessing/binary_analysis/bin_ndvi_yearly.py` 계열 | 지역 연도별 평균 (`date`, `mean`) | 🔶 열 구조 동일 |
-| `2003_2021_sicily_maxtemp.csv` | `05_Visualization/mean2.py` 방식 | 일별 지역 평균 (`파일명`, `평균값`) | 🔶 열 이름 동일 |
+| `Hungary_*_timeseries.csv`, `Moscow_*_timeseries.csv` | `legacy/_변형본/bin_ndvi_yearly.py` 계열 | 지역 연도별 평균 (`date`, `mean`) | 🔶 열 구조 동일 |
+| `2003_2021_sicily_maxtemp.csv` | `legacy/_변형본/mean2.py` 방식 | 일별 지역 평균 (`파일명`, `평균값`) | 🔶 열 이름 동일 |
 | `2003_2006_temp.csv` | `bin_ndvi_masked_mean.py` | 최고기온 시계열 | ✅ |
 | `2003_2006_paris_drought.csv` | `bin_drought_mean_calc.py` | 가뭄 시계열 | ✅ |
 | `2003_2006_provence_ndvi.csv` | `binary_analysis/study3_sy_ndvi.py` | NDVI 시계열 | ✅ |
 | `2003_2006_provence_maxtemp.csv` | `binary_analysis/study3_sy_v2_temp.py` | 최고기온 시계열 | ✅ |
-| `2003_2006_provence_drought.csv` | `03_Index_Modeling/drought.py` | 가뭄 시계열 | ✅ |
-| `2003_2006_provence_precipitation.csv` | `03_Index_Modeling/precipitation.py` | 강수 시계열 | ✅ |
-| `2019_2021_lst.csv` | `05_Visualization/lst_time.py` | LST 시계열 | ✅ |
+| `2003_2006_provence_drought.csv` | `legacy/_변형본/drought.py` | 가뭄 시계열 | ✅ |
+| `2003_2006_provence_precipitation.csv` | `legacy/_변형본/precipitation.py` | 강수 시계열 | ✅ |
+| `2019_2021_lst.csv` | `legacy/_변형본/lst_time.py` | LST 시계열 | ✅ |
 | `ndvi_maxmin.csv`, `ndvi_average.csv` | `maxmin.py`(`maxmin2.py`), `mean2.py` | 파일별 최대·최소·평균 | ✅ |
-| `Europe_summer_mean_all_area_recalc_heat.csv` | `make_df_all_mean_variables.py` | 8개 변수 통합 | ✅ |
-| `Europe_NDVI_corr.csv` | `04_Statistical_Analysis/mean_values_normalization_all_europe.py` | 국가별 정규화·상관값 | ✅ |
+| `Europe_summer_mean_all_area_recalc_heat.csv` | `legacy/4_통계분석/make_df_all_mean_variables.py` | 8개 변수 통합 | ✅ |
+| `Europe_NDVI_corr.csv` | `legacy/4_통계분석/mean_values_normalization_all_europe.py` | 국가별 정규화·상관값 | ✅ |
 
 ## 3. 바이너리 (.bin)
 
@@ -63,7 +63,7 @@
 1. 원자료 → 크롭·재투영: `capstone_*_cut_tobin.py`, `ECMWF_reprojection*.py`
 2. 품질 검사: `LST_QC_check.py`, `NDVI_EVI_quality_check.py`
 3. 지수·여름철 평균: `HWD_HWI_calc_fig.py`, `NDVI_summer_mean.py`, `drought_code_mean.py`
-4. 통합 CSV: `make_df_all_mean_variables.py`
+4. 통합 CSV: `legacy/4_통계분석/make_df_all_mean_variables.py`
 5. 정규화·상관: `mean_values_normalization_all_europe.py`
 6. 그림: `correlation_map_fig.py`, `ndvi_drought_density.py`, `heatmap_summer_mean_all_vals.py`
 

@@ -4,6 +4,7 @@
 출력 이름: {변수}_{YYYYMMDD}.bin   (t2m_max: K, drought: DC, precip: mm)
 
 사용: python -m pipeline.s03_era5_to_bin
+출력은 SUMMER_MONTHS(6~8월)에 해당하는 날만 저장한다 (전체 기간을 받아도 디스크를 아낀다).
 """
 import numpy as np
 from . import config as C
@@ -23,7 +24,7 @@ def _name(ds, cands):
     raise KeyError(f"변수를 찾지 못함: {cands} / 가진 변수: {list(ds.data_vars)}")
 
 
-def convert(nc_path, prefix):
+def convert(nc_path, prefix, months=C.SUMMER_MONTHS):
     import pandas as pd
     import xarray as xr
     ds = xr.open_dataset(nc_path)
@@ -33,12 +34,18 @@ def convert(nc_path, prefix):
     cands, conv = VARS[prefix]
     da = ds[_name(ds, cands)]
     da = da.sortby(lat, ascending=False).sel({lat: slice(72, 27), lon: slice(-22, 45)})
+    n = 0
     for i in range(da.sizes[tdim]):
-        day = pd.to_datetime(str(da[tdim][i].values)).strftime("%Y%m%d")
+        ts = pd.to_datetime(str(da[tdim][i].values))
+        if ts.month not in months:
+            continue
+        day = ts.strftime("%Y%m%d")
         arr = conv(np.asarray(da.isel({tdim: i}), dtype="f4"))
         if arr.shape != (C.ENY, C.ENX):
             raise ValueError(f"{day}: 격자 {arr.shape} (기대 {(C.ENY, C.ENX)}). area/격자를 확인하세요.")
         arr.astype("f4").tofile(C.BIN_ERA5 / f"{prefix}_{day}.bin")
+        n += 1
+    return n
 
 
 def main():

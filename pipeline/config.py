@@ -50,7 +50,7 @@ def load_geo():
     return {
         "lat": f("MODIS_lat.bin"),
         "lon": f("MODIS_lon.bin"),
-        "land": f("modis_land_sea_mask.bin") if (GEO / "modis_land_sea_mask.bin").exists() else None,
+        "land": f("modis_land_sea_mask.bin", "i1") if (GEO / "modis_land_sea_mask.bin").exists() else None,  # int8 (1=육지)
         "country": f("Europe_pixel.bin"),       # 국가 번호 (Europe_countries.txt 순서), 바다 -999
         "indx": f("ECMWF_to_MODIS_indx.bin", "i2"),
         "indy": f("ECMWF_to_MODIS_indy.bin", "i2"),

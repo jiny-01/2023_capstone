@@ -12,12 +12,16 @@
 | --- | --- | --- | --- |
 | 연도별 HWD·HWI 지도 | `03_Index_Modeling/HWD_HWI_calc_fig.py` | 일 최고기온 바이너리 | ✅ 그림 제목 `연도 HWD/HWI` |
 | 기준온도별 지도 (`europe_30~34`) | 같은 코드에서 기준값(33)만 변경 | 동일 | 🔶 폴더명이 기준온도 |
+| 연도별 HWD·HWI 국가별 기준온도 (`HWD/연도_HWD_recalc.bin`, `HWI/연도_HWI_recalc.bin`) | `03_Index_Modeling/HWI_HWD_recalc.py` | 재투영 최고기온 + `temp_percent_90_europe_reproj.bin`(국가별 90% 기준온도) + 유럽 국가 마스크 | ✅ 입력·출력 파일명 일치, 7~8월 기준 |
+| 마스크 적용 HWD·HWI 지도 | `03_Index_Modeling/HWD_HWI_calc_fig_mask.py`, `HWD_HWI_calc_fig_mask_sy.py` | 일 최고기온 바이너리 | 🔶 33℃ 고정 코드에 마스크 추가한 변형 |
 | NDVI-변수 상관 지도 | `04_Statistical_Analysis/correlation_map_fig.py` | `Europe_NDVI_corr.csv` | ✅ 제목 `NDVI-변수 Correlation coefficient in Europe` |
 | NDVI↔변수 밀도 산점도 | `04_Statistical_Analysis/ndvi_drought_density.py` | `Europe_summer_mean_all_area.csv` | ✅ 구조 동일, 변수 교체는 🔶 |
 | 국가별 산점도 | `04_Statistical_Analysis/ndvi_drought_max_temp_scatter.py` | 국가별 CSV | 🔶 |
 | 국가별 정규화 시계열 비교 | `04_Statistical_Analysis/csv_to_time_CC.py`, `05_Visualization/all_ndvi_lst_maxtemp.py` | 국가별 `*_timeseries.csv` | ✅ 제목 `Time Series Comparison (국가)` |
 | 변수 간 상관 히트맵 | `05_Visualization/heatmap_summer_mean_all_vals.py` | `..._recalc_heat.csv` | ✅ 제목 `Heatmap between variables` |
 | 월별 변수 히트맵 | `05_Visualization/monthly_timeseries_heatmap.py` | 헝가리 월별 CSV | ✅ 저장명 `heatmap_all.png` |
+| 연도별 최고기온·LST·강수 여름철 평균 지도·바이너리 (`연도_temp_summer_mean.bin`, `연도_LST_summer_mean.bin`, `연도_precipitation_summer_mean.bin`) | `03_Index_Modeling/max_temp_mean.py`, `LST_mean.py`, `precipitation_mean.py` | 재투영 최고기온·LST·강수 바이너리 | ✅ 저장 파일명 일치 |
+| NDVI↔LST·최고기온 밀도 산점도 | `04_Statistical_Analysis/ndvi_lst_correlation_density.py`, `correlation_density_plot.py` | 통합 CSV | ✅ 파일명·구조 |
 | 연도별 NDVI·EVI 여름철 평균 지도 | `03_Index_Modeling/NDVI_summer_mean.py` | QC 통과 NDVI·EVI | ✅ |
 | 연도별 가뭄 코드 평균 지도 | `03_Index_Modeling/drought_code_mean.py` | Drought Code 바이너리 | ✅ |
 | NDVI 월별 시계열 | `04_Statistical_Analysis/NDVI_monthly_meanval_timeseries*.py` | 헝가리 월별 CSV | ✅ |
@@ -66,5 +70,5 @@
 ## 5. 확인이 필요한 것
 
 - 통합 CSV가 `..._recalc_heat.csv`로 저장되지만, 일부 분석 코드는 `Europe_summer_mean_all_area.csv`를 읽는다. 최종 버전 확인이 필요하다.
-- 논문은 국가별 기준 온도로 HWD·HWI를 계산했으나, `HWD_HWI_calc_fig.py`는 33℃ 고정이다. 국가별 기준(`*_recalc.bin`) 생성 코드는 저장소에 없다.
-- 강수·LST 여름철 평균 바이너리를 만드는 코드는 저장소에 없다.
+- 국가별 기준 온도 HWD·HWI는 `HWI_HWD_recalc.py`로 산출한다. 이 코드는 `temp_percent_90_europe_reproj.bin`을 읽지만, 이 기준 온도 파일을 만드는 코드는 저장소에 없다.
+- 위경도 격자(`MODIS_lat/lon.bin`), 유럽 국가 마스크(`Europe_pixel.bin`), 육지 마스크(`combined_mask.bin`), 재투영 인덱스(`ECMWF_to_MODIS_indx/indy.bin`)는 여러 코드가 읽지만 생성 코드는 저장소에 없다.

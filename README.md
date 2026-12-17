@@ -127,7 +127,7 @@ flowchart LR
 - 실행: `cd web && python -m http.server 8000` 후 `http://localhost:8000` 접속
 - 자료 갱신: `python web/build_data.py` (팀 분석 결과 `data/results/Europe_NDVI_corr.csv`와 `data/timeseries/`에서 `web/data/data.json`을 만든다)
 - 기능: 변수 6종 전환, 국가 클릭 상세, 반대로 움직인 국가 순위, 헝가리·모스크바 시계열 비교
-- 주의: 분석 파일의 상관값은 최종 논문 수치와 다를 수 있다(루마니아 NDVI-LST: 논문 -0.873, 분석 파일 -0.922)
+- 검증: 지도의 값을 논문의 상관 지도(Fig. 15·16)와 비교했다. 국가 23개 값이 모두 논문 그림의 색 구간 안에 들어온다. 논문 본문의 루마니아 -0.742 등은 산점도에서 구한 값이라 계산 단위가 다르다(`docs/thesis-check.md`)
 
 ## 🚀 빠른 시작
 

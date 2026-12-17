@@ -159,8 +159,6 @@ flowchart LR
 - 📍 `D:/capstone/...`, `C:/temp/...` 등 로컬 경로를 환경에 맞게 수정해야 한다.
 - 🔢 자료는 `float32` 바이너리를 `np.fromfile`로 읽어 `(900, 1340)` 격자로 변환하는 방식을 기본으로 한다.
 
-- 🔗 어떤 코드가 어떤 결과를 만드는지는 [코드 ↔ 결과 산출물 매칭](docs/code-output-map.md)에 정리했다.
-
 <details>
 <summary>🧩 저장소에 없는 보조 파일 보기</summary>
 

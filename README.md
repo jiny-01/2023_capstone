@@ -155,16 +155,16 @@ flowchart LR
 > [!IMPORTANT]
 > 원본 데이터와 일부 보조 파일은 저장소에 없고, 스크립트에 작업 당시의 로컬 경로가 그대로 남아 있다. 실행 전에 경로 수정이 필요하다.
 
-- 📦 원본·중간 데이터는 포함하지 않았다. 육지/바다 마스크(`modis_land_sea_mask.bin`)만 포함되어 있다.
+- 📦 원본·중간 데이터는 포함하지 않았다. 육지/바다 마스크(`modis_land_sea_mask.bin`)와 `data/geo/`의 재투영 인덱스(`ECMWF_to_MODIS_indx/indy.bin`), 유럽 국가 마스크(`Europe_pixel.bin`)만 포함되어 있다.
 - 📍 `D:/capstone/...`, `C:/temp/...` 등 로컬 경로를 환경에 맞게 수정해야 한다.
 - 🔢 자료는 `float32` 바이너리를 `np.fromfile`로 읽어 `(900, 1340)` 격자로 변환하는 방식을 기본으로 한다.
 
 <details>
 <summary>🧩 저장소에 없는 보조 파일 보기</summary>
 
-- 재투영 인덱스: `ECMWF_to_MODIS_indx.bin`, `ECMWF_to_MODIS_indy.bin`
 - 위경도 격자: `MODIS_lat.bin`, `MODIS_lon.bin`
-- 유럽 국가 마스크: `Europe_pixel.bin`
+- 육지 마스크: `combined_mask.bin`, 국가별 90% 기준온도: `temp_percent_90_europe_reproj.bin`
+- 위 파일과 재투영 인덱스·유럽 국가 마스크를 만든 코드
 - `01_Preprocessing/data_preprocessing/main.py`는 `ndvi_timeseries_extractor`를 import하지만, 저장소에는 같은 기능의 `ndvi_module.py`만 있다.
 
 </details>

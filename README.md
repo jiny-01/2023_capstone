@@ -75,8 +75,8 @@ flowchart LR
 
 | 지표 | 정의 |
 | --- | --- |
-| 🔥 **HWD** (폭염일수) | 여름철(6~8월) 중 일 최고기온이 33℃ 이상인 날의 비율 |
-| 🌡️ **HWI** (폭염강도) | 폭염일의 (기온 − 33℃) 평균, 즉 기준 초과 정도 |
+| 🔥 **HWD** (폭염일수) | 여름철(6~8월) 중 기준 온도 이상인 날의 비율 (논문은 국가별 기준 온도, 저장소의 HWD 코드는 33℃ 고정 버전) |
+| 🌡️ **HWI** (폭염강도) | 폭염일의 (기온 − 기준 온도) 평균, 즉 기준 초과 정도 |
 | 🏜️ **가뭄 코드 평균** | 여름철 Drought Code의 연별 평균 |
 | 🌿 **NDVI/EVI 평균** | QC를 통과한 화소만으로 계산한 여름철 연별 평균 |
 
@@ -84,14 +84,39 @@ flowchart LR
 
 ## 🏆 주요 결과
 
-| 결과 | 내용 |
-| --- | --- |
-| 📉 **LST ↔ NDVI** | 뚜렷한 음의 상관관계 (유럽 전체 약 **−0.66**) |
-| 📍 **동유럽** | 식생의 기온 민감도가 특히 높음 (루마니아 약 **−0.93**) |
-| 🗺️ **산출물** | 국가별 NDVI 상관계수 지도, NDVI-가뭄-최고기온 밀도·산점도, 연·월별 NDVI/LST 시계열 |
+### 🔥 폭염 지수 지도 (2003년 여름)
+
+프랑스·이탈리아·헝가리 등에서 폭염일수(HWD)와 폭염강도(HWI)가 높게 나타난다.
+
+<p align="center">
+  <img src="docs/images/hwd_2003.png" width="48%" alt="2003 HWD">
+  <img src="docs/images/hwi_2003.png" width="48%" alt="2003 HWI">
+</p>
+
+### 📉 NDVI와 기후 변수의 상관관계
+
+| 구분 | NDVI ↔ 일 최고기온 | NDVI ↔ 가뭄지수 | NDVI ↔ LST |
+| --- | :---: | :---: | :---: |
+| 🌍 유럽 전체 | −0.386 | −0.560 | **−0.656** |
+| 📍 루마니아 | −0.742 | −0.698 | **−0.873** |
+| 📍 체코 | - | - | −0.747 |
+
+- 유럽 전역에서 지표면 온도(LST)가 일 최고기온·가뭄지수보다 NDVI와 더 강한 음의 상관을 보였다.
+- 폭염지수 지도에서 높게 나타난 루마니아, 체코, 헝가리, 모스크바 4개 지역에서도 NDVI-LST 상관이 일관되게 높았다.
+
+<p align="center">
+  <img src="docs/images/scatter_ndvi_lst.png" width="60%" alt="NDVI-LST 산점도">
+</p>
+
+### 🗺️ 국가별 상관계수 지도
+
+<p align="center">
+  <img src="docs/images/corr_ndvi_lst.png" width="48%" alt="NDVI-LST 상관 지도">
+  <img src="docs/images/corr_ndvi_drought.png" width="48%" alt="NDVI-가뭄 상관 지도">
+</p>
 
 > [!NOTE]
-> 수치는 프로젝트 정리 자료 기준이며, 최종 보고서와 대조가 필요하다.
+> 수치와 그림은 프로젝트 논문(학위논문 양식)의 결과를 정리한 것이다.
 
 <br>
 
@@ -107,6 +132,8 @@ flowchart LR
 ├── 📂 03_Index_Modeling         폭염 · 가뭄 · 강수 지수 산출
 ├── 📂 04_Statistical_Analysis   상관 · 시계열 · 밀도 분석
 ├── 📂 05_Visualization          지도 · 그래프
+├── 📂 data/timeseries           국가별(헝가리·모스크바 등) 시계열 CSV
+├── 📂 docs/images               README용 결과 그림
 └── 📄 make_df_all_mean_variables.py   통합 데이터셋 생성
 ```
 

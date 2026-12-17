@@ -1,0 +1,31 @@
+:root{--bg:#f6f9fd;--card:#fff;--ink:#1d2733;--mute:#64748b;--line:#dbe5f1;--accent:#2f6fd0;--accent-bg:#e8f0fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 56px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+h2{font-size:16px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
+button.chip[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:600}
+canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+#tip{position:fixed;pointer-events:none;background:#1d2733;color:#fff;padding:6px 10px;border-radius:6px;font-size:13px;display:none;z-index:5;white-space:nowrap}
+.legend{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--mute);font-size:13px}
+.legend canvas{width:220px;height:12px;border-radius:3px}
+.sel-name{font-size:20px;font-weight:700;margin:0}
+.sel-sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.bar .track{position:relative;height:14px;background:#eef3fa;border-radius:3px}
+.bar .fill{position:absolute;top:0;height:100%;border-radius:3px}
+.bar .zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#94a3b8}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13px;margin-top:12px}
+.sec{margin-top:16px}
+label.chk{display:inline-flex;gap:6px;align-items:center;margin-right:12px;font-size:14px;cursor:pointer}
+.empty{color:var(--mute);padding:8px 0}

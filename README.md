@@ -120,6 +120,15 @@ flowchart LR
 
 <br>
 
+## 🗺️ 웹 시각화
+
+국가별 NDVI 상관 지도와 연도별 시계열을 보는 정적 웹 페이지다(`web/`). 서버 없이 브라우저에서 동작한다.
+
+- 실행: `cd web && python -m http.server 8000` 후 `http://localhost:8000` 접속
+- 자료 갱신: `python web/build_data.py` (팀 분석 결과 `data/results/Europe_NDVI_corr.csv`와 `data/timeseries/`에서 `web/data/data.json`을 만든다)
+- 기능: 변수 6종 전환, 국가 클릭 상세, 반대로 움직인 국가 순위, 헝가리·모스크바 시계열 비교
+- 주의: 분석 파일의 상관값은 최종 논문 수치와 다를 수 있다(루마니아 NDVI-LST: 논문 -0.873, 분석 파일 -0.922)
+
 ## 🚀 빠른 시작
 
 `pipeline/` 폴더는 원본 코드(폴더 `01`~`05`)를 경로 하드코딩 없이 순서대로 실행되도록 다시 정리한 실행판이다. 경로와 격자는 `pipeline/config.py` 한 곳에서 관리하고, 작업 폴더는 환경변수 `CAPSTONE_DATA`로 바꿀 수 있다.

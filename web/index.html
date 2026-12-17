@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유럽 식생 취약지역 모니터링</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>유럽 여름철 식생과 기후 변수의 관계</h1>
+  <p class="lead">위성(MODIS)으로 본 식생 지수(NDVI)가 폭염·가뭄·지표 온도와 얼마나 함께 움직이는지, 유럽 국가별로 살펴봅니다. 국가를 누르면 자세한 값을 볼 수 있습니다.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>국가별 상관계수 지도</h2>
+      <div class="row" id="varBtns"></div>
+      <canvas id="map" width="670" height="450" aria-label="유럽 국가별 상관계수 지도"></canvas>
+      <div class="legend"><span>-1 (반대로 움직임)</span><canvas id="lg" width="220" height="12"></canvas><span>+1 (같이 움직임)</span></div>
+      <p class="note">NDVI와 선택한 변수의 연도별 여름철 평균(국가 단위, 0~1 정규화)의 피어슨 상관계수입니다. 회색은 값이 없는 국가입니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>선택한 국가</h2>
+      <p class="sel-name" id="selName">국가를 선택하세요</p>
+      <p class="sel-sub" id="selSub">지도에서 국가를 누르세요.</p>
+      <div id="bars"></div>
+      <div class="sec">
+        <h2 id="rankTitle">가장 강하게 반대로 움직인 국가</h2>
+        <table id="rank"></table>
+      </div>
+    </section>
+  </div>
+
+  <section class="card sec">
+    <h2>연도별 시계열</h2>
+    <div class="row" id="regionBtns"></div>
+    <div id="serChecks" style="margin-bottom:10px"></div>
+    <canvas id="ts" width="1072" height="340" aria-label="연도별 시계열"></canvas>
+    <p class="note" id="tsNote"></p>
+  </section>
+
+  <p class="note sec">자료: 팀 분석 결과(2023-06-07 기준 분석 파일)와 저장소의 지역 시계열. 분석 기간·자료 버전에 따라 최종 논문의 수치와 다를 수 있습니다(예: 논문의 루마니아 NDVI-LST 상관 -0.873, 분석 파일 -0.922). 변수 약어: LST 지표 온도, 가뭄 코드, 강수, 최고기온, HWI 폭염 강도, HWD 폭염 일수.</p>
+</div>
+<div id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -126,6 +126,8 @@ flowchart LR
 
 ### 1. 원자료 없이 전체 흐름 시험하기 (약 1GB, 몇 분)
 
+[![smoke-test](https://github.com/jiny-01/2023_capstone/actions/workflows/smoke-test.yml/badge.svg)](https://github.com/jiny-01/2023_capstone/actions/workflows/smoke-test.yml) GitHub에서 push마다 자동으로 실행된다.
+
 ```bash
 pip install -r requirements.txt
 python tests/smoke_test.py
